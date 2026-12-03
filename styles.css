@@ -573,7 +573,7 @@ form{ margin-top:30px; display:flex; flex-direction:column; gap:18px; }
    RESPONSIVE
    ============================================================ */
 @media (max-width:1023px){
-  .hero{ min-height:auto; padding:110px 28px 44px; }
+  .hero{ min-height:auto; padding:56px 28px 44px; }
   .hero-inner{ flex-direction:column; align-items:flex-start; gap:36px; }
   .hero-stats{ flex-direction:row; flex-wrap:wrap; width:100%; }
   .hero-stat{ flex:1 1 240px; }
@@ -599,10 +599,11 @@ form{ margin-top:30px; display:flex; flex-direction:column; gap:18px; }
   .nav-links{ display:none; }
   .header-cta{ display:none; }
   .nav-toggle{ display:block; }
-  .hero{ padding:96px 20px 40px; }
+  .hero{ padding:28px 20px 40px; }
   .hero-actions{ flex-direction:column; align-items:stretch; width:100%; }
   .hero-actions .btn{ width:100%; }
   .hero-stats{ flex-direction:column; }
+  .hero-stat{ flex:none; }
   .package{ padding:72px 20px; }
   .package-grid{ grid-template-columns:1fr; }
   .reno{ padding:72px 20px; }
