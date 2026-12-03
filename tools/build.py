@@ -10,7 +10,7 @@ LANGS = ["en", "ru", "th", "zh"]
 HREFLANG = {"en": "en", "ru": "ru", "th": "th", "zh": "zh-Hans"}
 HTMLLANG = {"en": "en", "ru": "ru", "th": "th", "zh": "zh-CN"}
 OGLOC = {"en": "en_US", "ru": "ru_RU", "th": "th_TH", "zh": "zh_CN"}
-WA = "https://wa.me/77058864715"
+WA = "https://wa.me/66660748105"
 D = json.load(open(os.path.join(HERE, "dicts.json"), encoding="utf8"))
 
 RENO_DESC = {
