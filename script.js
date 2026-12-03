@@ -10,7 +10,29 @@
     return I18N.langs.some(function (l) { return l.code === code; });
   }
 
+  // Static language pages (/, /ru/, /th/, /zh/) carry data-page-lang and
+  // <link rel=alternate hreflang> to their siblings.
+  function altUrl(code) {
+    var l = document.querySelector('link[rel="alternate"][hreflang="' + (code === "zh" ? "zh-Hans" : code) + '"]');
+    return l ? l.href : null;
+  }
+
   function detectLang() {
+    var pl = document.documentElement.getAttribute("data-page-lang");
+    if (pl && supported(pl)) {
+      var want = null;
+      var qq = new URLSearchParams(window.location.search).get("lang");
+      if (qq && supported(qq) && qq !== pl) want = qq;
+      else if (pl === "en" && !qq) {
+        var sv = null;
+        try { sv = localStorage.getItem(STORE_KEY); } catch (e) { /* private mode */ }
+        var nv = (navigator.language || "en").toLowerCase().slice(0, 2);
+        want = supported(sv) ? sv : (supported(nv) ? nv : null);
+        if (want === "en") want = null;
+      }
+      if (want) { var u = altUrl(want); if (u) window.location.replace(u); }
+      return pl;
+    }
     var q = new URLSearchParams(window.location.search).get("lang");
     if (q && supported(q)) return q;
     try {
@@ -62,7 +84,10 @@
     var renoCta = document.getElementById("reno-cta");
     if (renoCta) renoCta.href = WA + "?text=" + encodeURIComponent(t("wa.portfolio"));
 
-    try { localStorage.setItem(STORE_KEY, code); } catch (e) { /* ignore */ }
+    // On static language pages the choice is saved only on an explicit click.
+    if (!document.documentElement.getAttribute("data-page-lang")) {
+      try { localStorage.setItem(STORE_KEY, code); } catch (e) { /* ignore */ }
+    }
   }
 
   /* build the language menu */
@@ -76,6 +101,12 @@
       li.setAttribute("tabindex", "0");
       li.dataset.code = l.code;
       li.addEventListener("click", function () {
+        var u = altUrl(l.code);
+        if (u && l.code !== lang) {
+          try { localStorage.setItem(STORE_KEY, l.code); } catch (e) { /* ignore */ }
+          window.location.href = u;
+          return;
+        }
         applyLang(l.code);
         closeLangMenu();
         langBtn.focus();
